@@ -77,7 +77,29 @@ export const AIAssistantCard: React.FC<AIAssistantCardProps> = ({
       }
     }
 
-    // 2. Express / Kaggle Backend
+    // 2. Direct Kaggle GPU Tutor Endpoint
+    if ((provider === 'kaggle' || (provider === 'auto' && kaggleUrl.trim())) && kaggleUrl.trim()) {
+      try {
+        const kRes = await fetch(`${kaggleUrl.replace(/\/$/, '')}/tutor`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: trimmed, weakConcepts }),
+        });
+        if (kRes.ok) {
+          const kData = await kRes.json();
+          setMessages((prev) => [
+            ...prev,
+            { id: `a-${Date.now()}`, role: 'assistant', text: `[Kaggle GPU] ${kData.reply}` },
+          ]);
+          setLoading(false);
+          return;
+        }
+      } catch {
+        // Fall through to Express / Local
+      }
+    }
+
+    // 3. Express / Kaggle Backend
     if (provider !== 'local') {
       try {
         const res = await fetch('/api/tutor', {

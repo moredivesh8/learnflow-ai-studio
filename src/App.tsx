@@ -11,6 +11,7 @@ import {
   Search,
   Settings,
   Sparkles,
+  Download,
   X,
 } from 'lucide-react';
 import { INITIAL_LESSONS, INITIAL_SESSIONS, WEEK_DAYS } from './data/curriculum';
@@ -814,19 +815,31 @@ export default function App() {
             </div>
 
             <div className="rounded-3xl bg-[#130D22] border border-violet-400/20 p-6 space-y-4">
-              <h2 className="text-base font-bold text-[#F3EEFF]">
-                Kaggle GPU Tutor Endpoint (Optional)
-              </h2>
-              <p className="text-xs text-violet-200/75 leading-relaxed">
-                Run <code className="text-violet-300">kaggle/learnflow_tutor_gpu.ipynb</code> on a free Kaggle GPU notebook and paste its ngrok URL here.
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-base font-bold text-[#F3EEFF]">
+                  Kaggle GPU Tutor Notebook & Setup
+                </h2>
+                <a
+                  href="/kaggle/learnflow_tutor_gpu.ipynb"
+                  download="learnflow_tutor_gpu.ipynb"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-violet-100 text-[#120C21] text-xs font-bold"
+                >
+                  <Download className="w-3.5 h-3.5" /> Download .ipynb
+                </a>
+              </div>
               <input
                 type="url"
                 value={kaggleUrl}
                 onChange={(e) => setKaggleUrl(e.target.value)}
-                placeholder="https://xxxx.ngrok-free.app"
+                placeholder="https://xxxx.trycloudflare.com"
                 className="w-full bg-[#0A0612] border border-violet-400/25 rounded-2xl px-4 py-2.5 text-xs text-[#F3EEFF] font-mono outline-none"
               />
+              <ol className="list-decimal list-inside space-y-1.5 text-xs text-violet-200/80 bg-[#0A0612] p-4 rounded-2xl border border-violet-400/15">
+                <li>Download <code className="text-violet-300">learnflow_tutor_gpu.ipynb</code> above.</li>
+                <li>Open <strong className="text-white">kaggle.com</strong> → Create New Notebook → File → Import Notebook.</li>
+                <li>Enable <strong className="text-white">Accelerator: GPU T4 x2</strong> and <strong className="text-white">Internet: On</strong>.</li>
+                <li>Click <strong className="text-white">Run All</strong> and paste the printed <code className="text-violet-300">https://*.trycloudflare.com</code> URL above.</li>
+              </ol>
             </div>
           </div>
         )}
